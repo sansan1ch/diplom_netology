@@ -1,0 +1,16 @@
+Здравствуйте{% if order.user.first_name %}, {{ order.user.first_name }}{% endif %}!
+
+Ваш заказ принят в работу.
+
+Номер заказа: {{ order.pk }}
+Дата оформления: {{ order.dt|date:"d.m.Y H:i" }}
+Статус: {{ state_title }}
+Сумма: {{ order.total_sum }} руб.
+
+Состав заказа:
+{% for item in items %}- {{ item.product_info.product.name }} ({{ item.product_info.shop.name }}) — {{ item.quantity }} шт. x {{ item.product_info.price }} руб. = {{ item.sum }} руб.
+{% endfor %}
+Доставка: {{ order.contact }}
+Телефон: {{ order.contact.phone }}
+
+Спасибо, что пользуетесь нашим сервисом!

@@ -1,0 +1,11 @@
+Здравствуйте{% if order.user.first_name %}, {{ order.user.first_name }}{% endif %}!
+
+Статус вашего заказа №{{ order.pk }} изменён.
+
+Было: {{ old_state }}
+Стало: {{ new_state }}
+
+Состав заказа:
+{% for item in items %}- {{ item.product_info.product.name }} ({{ item.product_info.shop.name }}) — {{ item.quantity }} шт. x {{ item.product_info.price }} руб. = {{ item.sum }} руб.
+{% endfor %}
+Сумма заказа: {{ order.total_sum }} руб.

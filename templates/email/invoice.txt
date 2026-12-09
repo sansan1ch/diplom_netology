@@ -1,0 +1,15 @@
+НАКЛАДНАЯ НА ЗАКАЗ №{{ order.pk }}
+Дата: {{ order.dt|date:"d.m.Y H:i" }}
+Статус: новый — требуется сборка
+
+Заказчик: {{ order.user.email }}{% if order.user.first_name %}, {{ order.user.first_name }} {{ order.user.last_name }}{% endif %}
+
+Позиции по поставщикам:
+{% for shop_name, items in grouped_items.items %}
+Поставщик: {{ shop_name }}
+{% for item in items %}- {{ item.product_info.product.name }}{% if item.product_info.model %} ({{ item.product_info.model }}){% endif %}, внешний ID {{ item.product_info.external_id }} — {{ item.quantity }} шт. x {{ item.product_info.price }} руб. = {{ item.sum }} руб.
+{% endfor %}{% endfor %}
+ИТОГО по заказу: {{ order.total_sum }} руб.
+
+Адрес доставки: {{ order.contact }}
+Телефон: {{ order.contact.phone }}
