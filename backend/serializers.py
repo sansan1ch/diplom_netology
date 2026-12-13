@@ -49,7 +49,10 @@ class RegisterSerializer(serializers.ModelSerializer):
     """Регистрация покупателя. Пользователь создаётся неактивным."""
 
     password = serializers.CharField(
-        write_only=True, min_length=8, style={'input_type': 'password'}
+        write_only=True,
+        min_length=8,
+        style={'input_type': 'password'},
+        help_text='Пароль, не короче 8 символов',
     )
 
     class Meta:
@@ -59,6 +62,13 @@ class RegisterSerializer(serializers.ModelSerializer):
             'password', 'company', 'position',
         )
         read_only_fields = ('id',)
+        extra_kwargs = {
+            'first_name': {'help_text': 'Имя'},
+            'last_name': {'help_text': 'Фамилия'},
+            'email': {'help_text': 'Логин и адрес для писем'},
+            'company': {'help_text': 'Название компании'},
+            'position': {'help_text': 'Должность'},
+        }
 
     def validate_password(self, value):
         validate_password(value)

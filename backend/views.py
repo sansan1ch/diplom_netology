@@ -12,7 +12,7 @@ from django.http import HttpResponse
 from drf_spectacular.utils import OpenApiParameter, OpenApiTypes, extend_schema
 from rest_framework import status
 from rest_framework.authtoken.models import Token
-from rest_framework.generics import ListAPIView, RetrieveAPIView
+from rest_framework.generics import CreateAPIView, ListAPIView, RetrieveAPIView
 from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -96,18 +96,19 @@ def _orders_queryset(user):
     )
 
 
-class RegisterAccount(APIView):
+class RegisterAccount(CreateAPIView):
     """Регистрация покупателя с подтверждением email."""
 
     permission_classes = [AllowAny]
+    serializer_class = RegisterSerializer
+    queryset = User.objects.none()
 
     @extend_schema(
-        request=RegisterSerializer,
         responses={201: OpenApiTypes.OBJECT},
         description='Создаёт неактивного пользователя и отправляет токен на email.',
     )
-    def post(self, request):
-        serializer = RegisterSerializer(data=request.data)
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
         return Response(
